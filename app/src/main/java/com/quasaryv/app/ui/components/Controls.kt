@@ -177,6 +177,8 @@ fun GlassSlider(
     onValueChange: (Float) -> Unit,
     modifier: Modifier = Modifier,
     onValueChangeFinished: (() -> Unit)? = null,
+    trackHeight: Dp = 5.dp,
+    thumbRadius: Dp = 8.dp,
 ) {
     val c = Q.colors
     var dragging by remember { mutableStateOf(false) }
@@ -209,7 +211,7 @@ fun GlassSlider(
             }
     ) {
         Canvas(Modifier.fillMaxSize()) {
-            val trackH = 5.dp.toPx()
+            val trackH = trackHeight.toPx()
             val cy = size.height / 2f
             val pad = 12.dp.toPx()
             val usable = (size.width - 2 * pad).coerceAtLeast(1f)
@@ -223,7 +225,7 @@ fun GlassSlider(
                     cornerRadius = CornerRadius(trackH / 2),
                 )
             }
-            val r = 8.dp.toPx() * thumbScale
+            val r = thumbRadius.toPx() * thumbScale
             drawCircle(Color.White.copy(alpha = 0.22f), r * 1.9f, Offset(x, cy))
             drawCircle(Color.White, r, Offset(x, cy))
         }

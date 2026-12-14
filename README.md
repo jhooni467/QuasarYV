@@ -6,7 +6,7 @@
 - Reproducción con Media3 (ExoPlayer) · Índice con Room · Preferencias con DataStore · Portadas con Coil
 - GitHub Actions: comprueba la compilación, ejecuta pruebas y publica el APK de depuración como artefacto
 
-## Qué incluye la versión 0.1.0
+## Qué incluye la versión 0.1.1
 
 | Apartado | Estado |
 |---|---|
@@ -19,7 +19,7 @@
 | Carpetas autorizadas (selector del sistema) con permisos persistentes | Hecho |
 | Edición por vídeo: portadas vertical/horizontal, título, creador, imagen, categoría, descripción | Hecho |
 | Ajustes: Borrar Biblioteca, Acceso a Carpetas, Día/Noche, Modo Puro, Información | Hecho |
-| Reproductor completo: buscar, ±10 s, velocidad, girar pantalla, reanudar | Hecho |
+| Reproductor renovado: controles gruesos, pausa centrada, barra de progreso ancha, velocidad y orientación | Hecho |\n| Gestos del reproductor: deslizar a la izquierda para brillo, derecha para volumen; doble toque por lado para saltar 10 s | Hecho |\n| Pantalla encendida durante la reproducción y restauración del brillo al salir | Hecho |\n| Fondo espacial optimizado: animaciones invalidan el dibujo del Canvas sin recomponer la pantalla completa | Hecho |
 | Autocompletar información desde un enlace / contenido online | **Pendiente (futuro)** |
 
 ## Estructura
@@ -68,4 +68,4 @@ gradle :app:assembleDebug
 gradle :app:testDebugUnitTest
 ```
 
-La versión que muestra Ajustes sale de `versionName` en `app/build.gradle.kts`.
+La versión que muestra Ajustes sale de `versionName` en `app/build.gradle.kts` (actual: **0.1.1**).
