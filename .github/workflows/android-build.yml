@@ -1,0 +1,83 @@
+name: Android CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compilar y generar APK de depuración
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # Se instala Gradle 8.9 directamente para que CI no dependa del
+      # gradle-wrapper.jar (que no se pudo importar desde el ZIP).
+      - name: Preparar Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Comprobar errores de compilación (Kotlin)
+        run: gradle :app:compileDebugKotlin --stacktrace
+
+      - name: Pruebas unitarias
+        run: gradle :app:testDebugUnitTest --stacktrace
+
+      - name: Construir APK de depuración
+        run: gradle :app:assembleDebug --stacktrace
+
+      - name: Publicar APK como artefacto descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: QuasarYV-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Resumen de la compilación
+        if: success()
+        run: |
+          {
+            echo "### QuasarYV: compilación correcta"
+            echo ""
+            echo "El APK de depuración está disponible como artefacto **QuasarYV-debug-apk**."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Informar del fallo de compilación
+        if: failure()
+        run: |
+          {
+            echo "### QuasarYV: la compilación ha fallado"
+            echo ""
+            echo "Revisa el paso marcado en rojo."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error title=Fallo de compilación::La compilación de QuasarYV ha fallado. Consulta el registro del paso en rojo."
+
+      - name: Subir informes de Gradle si hay fallo
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-reports
+          path: |
+            app/build/reports/
+            app/build/test-results/
+          if-no-files-found: ignore
