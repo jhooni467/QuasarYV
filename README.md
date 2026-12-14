@@ -19,7 +19,10 @@
 | Carpetas autorizadas (selector del sistema) con permisos persistentes | Hecho |
 | Edición por vídeo: portadas vertical/horizontal, título, creador, imagen, categoría, descripción | Hecho |
 | Ajustes: Borrar Biblioteca, Acceso a Carpetas, Día/Noche, Modo Puro, Información | Hecho |
-| Reproductor renovado: controles gruesos, pausa centrada, barra de progreso ancha, velocidad y orientación | Hecho |\n| Gestos del reproductor: deslizar a la izquierda para brillo, derecha para volumen; doble toque por lado para saltar 10 s | Hecho |\n| Pantalla encendida durante la reproducción y restauración del brillo al salir | Hecho |\n| Fondo espacial optimizado: animaciones invalidan el dibujo del Canvas sin recomponer la pantalla completa | Hecho |
+| Reproductor renovado: controles gruesos, pausa centrada, barra de progreso ancha, velocidad y orientación | Hecho |
+| Gestos del reproductor: deslizar a la izquierda para brillo, derecha para volumen; doble toque por lado para saltar 10 s | Hecho |
+| Pantalla encendida durante la reproducción y restauración del brillo al salir | Hecho |
+| Fondo espacial optimizado: animaciones invalidan el dibujo del Canvas sin recomponer la pantalla completa | Hecho |
 | Autocompletar información desde un enlace / contenido online | **Pendiente (futuro)** |
 
 ## Estructura
